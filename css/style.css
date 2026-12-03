@@ -10,15 +10,15 @@ body {
 }
 
 .top-header {
-  min-height: 100vh;
-  background-image: url("garyu-1.jpg");
+  min-height: 91vh;
+  background-image: url("aspect-ratio.jpg");
   background-size: cover;
   background-position: center center;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  opacity: 0;
+  opacity: 1;
   transition: none;
 }
 
@@ -40,6 +40,8 @@ body {
   position: relative;
   letter-spacing: 2px;
   transition: 0.8s;
+  display: inline-block;
+  white-space: nowrap;
 }
 
 .menu a::after {
@@ -59,13 +61,13 @@ body {
 .main-nav {
   background-color: orangered;
   padding: 50px;
-  opacity: 0;
+  opacity: 1;
   transition: opacity 2s ease;
 }
 
 .home-lambo {
   position: relative;
-  opacity: 0;
+  opacity: 1;
   transition: opacity 2s ease;
   display: flex;
   flex-direction: row-reverse;
@@ -128,7 +130,7 @@ body {
 
 .home-ferrari {
   position: relative;
-  opacity: 0;
+  opacity: 1;
   transition: opacity 2.5s ease;
   display: flex;
 }
@@ -179,10 +181,19 @@ body {
   height: 80%;
   left: 665px;
   transform: rotate(35deg);
+  z-index: 2;
 }
 
 .show {
   opacity: 1;
+}
+
+/* JavaScriptが動く場合だけフェードイン */
+html.js-ready .top-header:not(.show),
+html.js-ready .main-nav:not(.show),
+html.js-ready .home-lambo:not(.show),
+html.js-ready .home-ferrari:not(.show) {
+  opacity: 0;
 }
 
 #stock h2 {
@@ -196,9 +207,10 @@ body {
   font-size: 30px;
 }
 
-.car-card p:first-child {
+.car-card h3 {
   font-weight: 700;
   font-size: 18px;
+  text-align: center;
 }
 
 #stock p {
@@ -235,7 +247,7 @@ body {
 }
 
 .body-kit img {
-  height: 250px;
+  height: 100%;
   width: 100%;
   flex-shrink: 0;
   object-fit: cover;
@@ -245,7 +257,7 @@ body {
 }
 
 .wheels img {
-  height: 250px;
+  height: 100%;
   width: 100%;
   object-fit: cover;
   opacity: 0;
@@ -256,7 +268,7 @@ body {
 }
 
 .paint-track img {
-  height: 250px;
+  height: 100%;
   width: 100%;
   object-fit: cover;
   opacity: 0;
@@ -267,7 +279,7 @@ body {
 }
 
 .interior-track img {
-  height: 250px;
+  height: 100%;
   width: 100%;
   object-fit: cover;
   opacity: 0;
@@ -295,7 +307,8 @@ body {
 
 .body-kit-track {
   position: relative;
-  height: 250px;
+  height: 100%;
+  aspect-ratio: 3/1;
 }
 
 .wheels img:first-child {
@@ -308,7 +321,8 @@ body {
 
 .wheels-track {
   position: relative;
-  height: 250px;
+  height: 100%;
+  aspect-ratio: 3/1;
 }
 
 .paint img:nth-child(2) {
@@ -321,7 +335,8 @@ body {
 
 .paint-track {
   position: relative;
-  height: 250px;
+  height: 100%;
+  aspect-ratio: 3/1;
 }
 
 .paint-track img:first-child {
@@ -338,7 +353,8 @@ body {
 
 .interior-track {
   position: relative;
-  height: 250px;
+  height: 100%;
+  aspect-ratio: 3/1;
 }
 
 .interior-track img:first-child {
@@ -351,6 +367,30 @@ body {
 
 .interior-track img:last-child {
   object-position: center 60%;
+}
+
+.slideshow-toggle{
+  display: block;
+  width: fit-content;
+  margin: 10px 0 0 auto;
+  padding: 10px 20px;
+  min-height: 44px;
+  background-color: transparent;
+  color: orangered;
+  border: 1px solid orangered;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.slideshow-toggle:hover{
+  background-color: orangered;
+  color: white;
+}
+
+.slideshow-toggle:focus-visible{
+  outline: 2px solid white;
+  outline-offset: 3px;
 }
 
 #about {
@@ -497,7 +537,7 @@ body {
   width: 100%;
   padding: 15px 20px;
   background-color: orangered;
-  color: white;
+  color: #111;
   border: none;
   border-radius: 8px;
   font-size: 18px;
@@ -531,7 +571,7 @@ footer a:hover {
   color: orangered;
 }
 
-@media screen and (width<=768px) {
+@media screen and (max-width: 768px) {
   .top-header {
     padding: 0;
     min-height: 0;
@@ -594,6 +634,7 @@ footer a:hover {
   .home-lambo h2 {
     width: 45%;
     font-size: 28px;
+    letter-spacing: 1px;
     color: orangered;
     text-align: center;
     position: relative;
@@ -659,7 +700,7 @@ footer a:hover {
     text-align: center;
     text-wrap: balance;
     position: relative;
-    border: 2px solid rgba(255, 100, 50, 0.45);
+    border: 2px solid rgb(255 100 50 / 45%);
     transform: none;
   }
 
@@ -667,7 +708,7 @@ footer a:hover {
     content: "";
     position: absolute;
     inset: 6px;
-    border: 1px solid rgba(255, 100, 50, 0.45);
+    border: 1px solid rgb(255 100 50 / 45%);
     pointer-events: none;
   }
 
@@ -695,6 +736,7 @@ footer a:hover {
     line-height: 1.7;
     color: white;
     z-index: 2;
+    text-wrap: balance;
   }
 
   .about-content {
@@ -702,21 +744,45 @@ footer a:hover {
   }
 
   .about-content::before {
-    width: 180px;
-    left: 10px;
+    width: 47%;
+    left: -15%;
+    top: 30%;
   }
 
   .about-content::after {
     opacity: 0.7;
+    width: 39%;
+    left: -4%;
+  }
+
+  .about-line-right::before{
+    width: 19%;
+    right: -0.9%;
   }
 
   .about-line-right::after {
-    width: 150px;
-    right: 27px;
+    width: 49%;
+    right: -8.2%;
+    top: 72%;
+    transform: rotate(-49deg);
+  }
+
+  #contact{
+    padding-inline: 16px;
   }
 
   #char-count {
     text-align: right;
+  }
+
+  .g-recaptcha{
+    display: flex;
+    justify-content: center;
+  }
+
+  footer a{
+    font-size: 16px;
+    padding-inline: 16px;
   }
 }
 
@@ -756,7 +822,7 @@ footer a:hover {
 }
 
 /* タブレット・大きめ */
-@media (1025px <= width <= 1280px) {
+@media (min-width: 1025px) and (max-width: 1280px) {
   .top-header {
     min-height: 70vh;
   }
@@ -777,12 +843,12 @@ footer a:hover {
 
   .home-ferrari::before {
     z-index: 2;
-    left: 570px;
+    left: 50%;
     opacity: 0.5;
   }
 
   .home-ferrari::after {
-    left: 580px;
+    left: 50%;
     opacity: 0.5;
   }
 
@@ -793,6 +859,7 @@ footer a:hover {
 
   .about-content::after {
     opacity: 0.8;
+    width: 290px;
   }
 
   .about-line-right::after {
@@ -809,9 +876,9 @@ footer a:hover {
 }
 
 /* タブレット・小さめ */
-@media (769px <= width <= 1024px) {
+@media (min-width: 769px) and (max-width: 1024px) {
   .top-header {
-    min-height: 80vh;
+    min-height: 50vh;
   }
 
   .menu {
@@ -822,19 +889,27 @@ footer a:hover {
     font-size: 18px;
   }
 
+  .home-lambo{
+    min-height: 0;
+  }
+
   .home-lambo h2 {
     font-size: clamp(28px, 4vw, 44px);
     padding: 16px;
   }
 
+  .home-lambo::before{
+    left: 46%;
+  }
+
   .home-ferrari::before {
     z-index: 2;
-    left: 350px;
+    left: 52%;
     opacity: 0.4;
   }
 
   .home-ferrari::after {
-    left: 330px;
+    left: 55%;
     opacity: 0.4;
   }
 
@@ -869,11 +944,258 @@ footer a:hover {
 
   .about-content::after {
     opacity: 0.6;
+    width: 230px;
+  }
+
+  .about-line-right::before {
+    width: 160px;
+    right: -0.9%;
   }
 
   .about-line-right::after {
-    width: 400px;
-    top: 72%;
-    right: -57px;
+    width: 335px;
+    top: 76%;
+    right: -49px;
   }
 }
+
+@media screen and (max-width: 482px) {
+  .about-content::after{
+    top: 20%;
+    width: 35%;
+
+  }
+
+  .about-line-right::after{
+     right: -16%;
+    top: 65.5%;
+    transform: rotate(-70deg);
+  }
+
+  .about-line-right::before{
+    width: 16%;
+    right: -1.0%;
+  }
+}
+
+@media(min-width: 1281px) {
+  .top-header {
+    min-height: 0;
+    aspect-ratio: 1920 / 1308;
+  }
+}
+
+@media screen and (min-width: 1350px){
+  .top-header h1{
+    font-size: clamp(40px, 3.5vw, 135px);
+  }
+
+  .top-header p{
+    font-size: clamp(18px, 1.5vw, 60px);
+  }
+
+  .menu{
+    gap: clamp(50px, 3vw, 115px);
+  }
+
+  .menu a{
+    font-size: clamp(26px, 2vw, 76px);
+  }
+
+  .home-lambo::before{
+    left: 48%;
+  }
+
+  .home-ferrari::after{
+    left: 55%;
+  }
+
+  .home-ferrari::before{
+    left: 55%;
+  }
+
+  .home-ferrari p{
+    text-wrap: balance;
+    font-size: clamp(35px, 2vw, 75px);
+  }
+
+  .home-lambo h2{
+    font-size: clamp(50px, 3.5vw, 130px);
+  }
+
+  .premium-cars{
+    display: flex;
+    gap: clamp(24px, 2vh, 48px);
+    width: 92%;
+    margin: 0 auto;
+  }
+
+  .car-card{
+    flex: 1;
+    min-width: 0;
+  }
+
+  .car-card img{
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .car-card h3{
+    font-size: clamp(18px, 1vw, 60px);
+  }
+
+  .car-card p{
+    font-size: clamp(30px, 1.2vw, 60px);
+  }
+
+  #stock h2{
+    font-size: clamp(50px, 2.5vw, 155px);
+  }
+
+  #stock > p{
+    font-size: clamp(18px, 1vw, 80px);
+  }
+
+  #custom h2{
+    font-size: clamp(60px, 4vw, 155px);
+  }
+
+  #custom > p{
+    font-size: clamp(20px, 1.5vw, 60px);
+  }
+
+  #custom h3{
+    font-size: clamp(30px, 2.5vw, 100px);
+  }
+
+  .slideshow-toggle{
+    font-size: clamp(16px, 1.5vw, 60px);
+    padding: clamp(10px, 0.8vw, 30px)
+             clamp(20px, 1.5vw, 60px);
+    min-height: clamp(44px, 3vw, 115px);
+  }
+
+  #about h2{
+    font-size: clamp(60px, 4vw, 155px);
+  }
+
+  .about-content p{
+    font-size: clamp(37px, 2.5vw, 100px);
+    text-wrap: balance;
+    text-align: center;
+  }
+
+  .about-content::before{
+    width: 65%;
+    left: -16%;
+  }
+
+  .about-content::after{
+    width: 35%;
+    left: -4%;
+    top: 27%;
+  }
+
+  .about-line-right::after{
+    width: 50%;
+    right: -7.3%;
+    top: 73.3%;
+  }
+
+  .about-line-right::before{
+    width: 34%;
+    right: -1.6%;
+    top: 80%;
+  }
+
+  #contact h2{
+    font-size: clamp(60px, 4vw, 155px);
+  }
+
+  #contact > p{
+    font-size: clamp(20px, 1.5vw, 60px);
+  }
+
+  #contact form{
+    width: 50%;
+    max-width: none;
+    margin: 0 auto;
+  }
+
+  #contact-form label,
+  #contact-form input,
+  #contact-form select,
+  #contact-form textarea{
+    font-size: clamp(16px, 1.3vw, 50px);
+  }
+
+  #contact-form input,
+  #contact-form select,
+  #contact-form textarea{
+    width: 100%;
+  }
+
+  #contact-form textarea{
+    min-height: clamp(150px, 12vw, 460px);
+  }
+
+  #contact form p{
+    font-size: clamp(16px, 1.2vw, 46px);
+    line-height: 1.6;
+  }
+
+  .g-recaptcha{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transform: scale(2);
+    margin: 60px auto;
+  }
+
+  #contact form button{
+    font-size: clamp(24px, 1.5vw, 60px);
+    padding: clamp(18px, 1.3vw, 45px);
+    width: 100%;
+  }
+
+  footer{
+    padding-block: clamp(40px, 3vw, 115px);
+  }
+
+  footer a{
+    font-size: clamp(40px, 3vw, 115px);
+    margin-inline: clamp(10px, 1.5vw, 60px);
+  }
+
+  footer p{
+    font-size: clamp(16px, 1.3vw, 50px);
+  }
+
+
+  /* THANK YOU PAGE */
+  .thanks-page h1{
+    font-size: clamp(40px, 4vw, 155px);
+  }
+
+  .thanks-page p{
+    font-size: clamp(18px, 1.5vw, 60px);
+    line-height: 1.8;
+  }
+
+  .back-button{
+    font-size: clamp(18px, 1.5vw, 60px);
+    padding: clamp(12px, 1vw, 40px)
+             clamp(25px, 2vw, 80px);
+  }
+}
+
+/* JavaScriptが使えない場合は最初の加増を表示 */
+/* stylelint-disable no-descending-specificity */
+html:not(.js-ready) .body-kit img:first-child,
+html:not(.js-ready) .wheels img:first-child,
+html:not(.js-ready) .paint-track img:first-child,
+html:not(.js-ready) .interior img:first-child {
+  opacity: 1;
+}
+/* stylelint-enable no-descending-specificity */

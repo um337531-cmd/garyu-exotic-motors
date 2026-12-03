@@ -15,59 +15,45 @@ document
     observer.observe(element);
   });
 
-const bodyKitImages = document.querySelectorAll(".body-kit img");
-let currentIndex = 0;
-bodyKitImages[0].classList.add("active");
-setInterval(() => {
-  bodyKitImages[currentIndex].classList.remove("active");
-  currentIndex++;
-  if (currentIndex === bodyKitImages.length) {
-    currentIndex = 0;
-  }
-  bodyKitImages[currentIndex].classList.add("active");
-}, 3000);
+function startSlideshow(selector){
+  const images=document.querySelectorAll(selector);
+  if(images.length === 0)return;
+  let currentIndex= 0;
+  let isPaused=false;
+  images[currentIndex].classList.add("active");
+  setInterval(()=>{
+    if(isPaused) return;
+    images[currentIndex].classList.remove("active");
+    currentIndex++;
+    if(currentIndex === images.length){
+      currentIndex = 0;
+    }
+    images[currentIndex].classList.add("active");
+  }, 3000);
+  const section=images[0].closest(
+    ".body-kit, .wheels, .paint, .interior"
+  );
+  const button=section?.querySelector(".slideshow-toggle");
+  if(button){
+    button.addEventListener("click",()=>{
+    isPaused=!isPaused;
+    button.textContent=isPaused
+    ?"再開"
+    :"一時停止";
+  });
+ }
+}
 
-const wheelsImages = document.querySelectorAll(".wheels img");
-let wheelsIndex = 0;
-wheelsImages[wheelsIndex].classList.add("active");
-setInterval(() => {
-  wheelsImages[wheelsIndex].classList.remove("active");
-  wheelsIndex++;
-  if (wheelsIndex === wheelsImages.length) {
-    wheelsIndex = 0;
-  }
-  wheelsImages[wheelsIndex].classList.add("active");
-}, 3000);
-
-const paintImages = document.querySelectorAll(".paint img");
-let paintIndex = 0;
-paintImages[paintIndex].classList.add("active");
-setInterval(() => {
-  paintImages[paintIndex].classList.remove("active");
-  paintIndex++;
-  if (paintIndex === paintImages.length) {
-    paintIndex = 0;
-  }
-  paintImages[paintIndex].classList.add("active");
-}, 3000);
-
-const interiorImages = document.querySelectorAll(".interior img");
-let interiorIndex = 0;
-interiorImages[interiorIndex].classList.add("active");
-setInterval(() => {
-  interiorImages[interiorIndex].classList.remove("active");
-  interiorIndex++;
-  if (interiorIndex === interiorImages.length) {
-    interiorIndex = 0;
-  }
-  interiorImages[interiorIndex].classList.add("active");
-}, 3000);
+startSlideshow(".body-kit img");
+startSlideshow(".wheels img");
+startSlideshow(".paint img");
+startSlideshow(".interior img");
 
 const charCount = document.getElementById("char-count");
 const messageInput = document.querySelector('textarea[name="message"]');
 messageInput.addEventListener("input", () => {
   const currentLength = messageInput.value.length;
-  const remaining = 1000 - currentLength;
+  const remaining = messageInput.maxLength - currentLength;
   charCount.textContent = "残り" + remaining + "文字";
   if (remaining <= 50) {
     charCount.style.color = "red";
@@ -75,3 +61,6 @@ messageInput.addEventListener("input", () => {
     charCount.style.color = "white";
   }
 });
+
+document.documentElement.classList.add("js-ready");
+
